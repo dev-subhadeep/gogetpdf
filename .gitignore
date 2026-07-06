@@ -1,0 +1,9 @@
+.env
+agtpdfgenerator
+
+# Go
+/bin/
+/vendor/
+*.test
+*.out
+*.prof

@@ -1,0 +1,102 @@
+info:
+  name: Create Change Order PDF Job
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:7878/v1/pdfs
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "template_id": "change_order_v1",
+        "data": {
+          "documentNumber": "1234567890",
+          "requestedBy": "B Smart Builders, LLC",
+          "projectName": "Kitchen Remodel",
+          "changeOrderId": "1234567890",
+          "projectTitle": "Kitchen Remodel",
+          "orderValue": "$10,000",
+          "projectAddress": "2728 Miro Ct, Fort Worth, TX 76107",
+          "owner": "Chris and Leigh Mang",
+          "contractor": "B Smart Builders, LLC",
+          "requestDate": "2025-08-18",
+          "changeOrderDescription": "Change Order Description",
+          "changeOrderReason": "Change Order Reason",
+          "scheduleImpact": {
+            "startDate": "2025-08-12",
+            "newEndDate": "2025-08-20",
+            "originalEndDate": "2025-08-18",
+            "additionalDays": 2,
+            "impactNotes": "Impact Notes"
+          },
+          "costBreakdown": {
+            "items": [
+              {
+                "description": "Description",
+                "quantity": 1,
+                "unit": "unit",
+                "unitPrice": "$100",
+                "amount": "$100"
+              },
+              {
+                "description": "Description",
+                "quantity": 1,
+                "unit": "unit",
+                "unitPrice": "$100",
+                "amount": "$100"
+              },
+              {
+                "description": "Description",
+                "quantity": 1,
+                "unit": "unit",
+                "unitPrice": "$100",
+                "amount": "$100"
+              }
+            ],
+            "subtotal": "$100",
+            "total": "$110"
+          },
+          "modifiedTasks": {
+            "items": [
+              {
+                "taskName": "Task Name",
+                "serialNumber": "1234567890",
+                "startDate": "2025-08-18",
+                "estStartDate": "2025-08-18",
+                "estEndDate": "2025-08-18"
+              }
+            ]
+          },
+          "miscellaneous": {
+            "items": [
+              {
+                "description": "Description",
+                "cost": "$100"
+              }
+            ]
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  This creates an async change order PDF generation job using template_id `change_order_v1`.
+
+  Expected response status: 202 Accepted
+
+  Copy the `id` from the response and paste it into the `Get PDF Job` request URL:
+
+  http://localhost:7878/v1/pdfs/{id}
+
+  The job starts as `queued` or `processing`. Poll until `status` becomes `ready`.

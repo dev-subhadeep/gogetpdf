@@ -1,0 +1,71 @@
+info:
+  name: Create PDF Job
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:7878/v1/pdfs
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "template_id": "invoice_basic_v1",
+        "data": {
+          "invoice_number": "INV-2026-001",
+          "invoice_date": "2026-07-03",
+          "due_date": "2026-07-17",
+          "seller": {
+            "name": "Snehosheba",
+            "email": "hello@snehosheba.com",
+            "phone": "+91 98318 10147",
+            "address": "123 Example Road, Kolkata"
+          },
+          "buyer": {
+            "name": "Sandipan Roy",
+            "email": "accounts@acme.example",
+            "phone": "+91 91234 56789",
+            "address": "456 Client Street, Bengaluru"
+          },
+          "items": [
+            {
+              "description": "Ayah 2",
+              "quantity": 1,
+              "unit_price": 12000
+            },
+            {
+              "description": "Maroto integration",
+              "quantity": 1,
+              "unit_price": 18000
+            },
+            {
+              "description": "Automated PDF generation workflow",
+              "quantity": 2,
+              "unit_price": 7500
+            }
+          ],
+          "tax_rate": 0.18,
+          "notes": "Payment is due within 14 days. Thank you for your business."
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  This creates an async PDF generation job.
+
+  Expected response status: 202 Accepted
+
+  Copy the `id` from the response and paste it into the `Get PDF Job` request URL:
+
+  http://localhost:7878/v1/pdfs/{id}
+
+  The job starts as `queued` or `processing`. Poll until `status` becomes `ready`.
